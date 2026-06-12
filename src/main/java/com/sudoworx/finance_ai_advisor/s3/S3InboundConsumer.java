@@ -10,9 +10,11 @@ import tools.jackson.databind.ObjectMapper;
 @Slf4j
 public class S3InboundConsumer {
     private final ObjectMapper objectMapper;
+    private final S3FileService s3FileService;
 
-    public S3InboundConsumer(ObjectMapper objectMapper) {
+    public S3InboundConsumer(ObjectMapper objectMapper, S3FileService s3FileService) {
         this.objectMapper = objectMapper;
+        this.s3FileService = s3FileService;
     }
 
     @KafkaListener(topics = "minio-events", groupId = "finance-ai-advisor-group")
@@ -35,18 +37,13 @@ public class S3InboundConsumer {
                     log.warn("Invalid or unsupported S3 event. Skipping...");
                     return;
                 }
-                // Download the file from S3
-                String downloadedFilePath = "";
-                if (downloadedFilePath != null) {
-                    // Process the file and save to pgvector
-                    //s3FileService.processAndSaveToPgVector(downloadedFilePath);
-                } else {
-                    log.error("Failed to download file from S3: {}/{}", bucketName, objectKey);
-                }
+
+                s3FileService.processAndSavePDFToPgVector(bucketName, objectKey);
             } else {
                 log.warn("No records found in S3 event message");
             }
-        } catch (Exception e) {
+        } catch (
+            Exception e) {
             log.error("Error processing S3 message: {}", e.getMessage(), e);
         }
     }
