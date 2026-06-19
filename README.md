@@ -7,6 +7,9 @@
 ### Kafka UI:
 - http://localhost:8081/ kafka-topics-ui
 
+### LM Studio : 
+http://localhost:1234/v1/models
+
 ### Ollama :
 - Download https://ollama.com/ & Install ollama
 - https://ollama.com/search?c=embedding for Embedding models
@@ -21,6 +24,22 @@
     - ALTER TABLE vector_store ALTER COLUMN embedding TYPE vector(768);
 
 visite : http://localhost:11434/ make sure its running
+
+### PG Vector
+CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE IF NOT EXISTS vector_store (
+id UUID PRIMARY KEY,
+content TEXT,
+metadata JSON,
+embedding VECTOR(768)
+);
+
+### Gemeni
+- https://aistudio.google.com/
+- EXPORT API Key GEMINI_API_KEY
+- echo 'export GEMINI_API_KEY="your-api-key-here"' >> ~/.zshrc && source ~/.zshrc
+- 
 
 # Architecture Flow RAG
 
@@ -92,3 +111,19 @@ After ingestion:
 
 ## 6. Reference Links
 - https://medium.com/@saphynogenov/spring-ai-simple-and-flexible-rag-with-advisor-strategies-b559bacd053b
+
+
+
+Here are your 4 agent Skill files, ready to drop into your Spring Boot app under .claude/skills/:
+Directory structure to use:
+.claude/skills/
+├── fundamental-agent/SKILL.md
+├── technical-agent/SKILL.md
+├── news-agent/SKILL.md
+└── macro-agent/SKILL.md
+Here's a summary of what each one covers:
+
+- fundamental-agent — Walks the AI through income statements, balance sheets, and cash flow analysis, computes key ratios (P/E, ROE, Debt/Equity, FCF yield, etc.), runs DCF/comps valuation models, and produces an intrinsic value estimate with bull/bear verdict.
+- technical-agent — Covers trend analysis (MAs, ADX), support/resistance mapping, Fibonacci levels, momentum oscillators (RSI, MACD, Stochastic), volume analysis (OBV, VWAP), and chart pattern recognition. Outputs a structured trade setup with entry, stop, and targets.
+- news-agent — Defines a tiered source hierarchy (Reuters → Bloomberg → SEC EDGAR), provides search query templates, categorizes news by type (earnings, analyst actions, regulatory, M&A), rates sentiment and market impact, and produces a prioritized news brief with upcoming catalyst calendar.
+- macro-agent — Maps the global economic cycle phase, covers 5 major central banks and their policy stances, analyzes inflation metrics and yield curve shape, identifies geopolitical risks, and translates everything into a cross-asset positioning table with a top macro trade idea.
